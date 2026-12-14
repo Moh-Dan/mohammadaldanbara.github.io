@@ -3,19 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohammad Aldanbara – Unity Mobile Game Developer</title>
-<meta name="description" content="Portfolio of Mohammad Aldanbara, a Unity and C# mobile game developer who builds and ships puzzle games end to end.">
+<title>nameplaceholder – Mobile Developer</title>
+<meta name="description" content="Portfolio of nameplaceholder, a mobile developer working in native Android, Unity and C#, who builds and ships apps and games end to end.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#F3F5F9; --surface:#FFFFFF; --ink:#1B1F2A; --muted:#566074; --line:#D9DEE8;
-  --knit:#E4577A; --sand:#E8A317; --bus:#2E9E6B; --train:#3F6FE0;
+  --math:#8A5CF5; --knit:#E4577A; --sand:#E8A317; --bus:#2E9E6B; --train:#3F6FE0;
 }
 @media (prefers-color-scheme: dark){
   :root{ --bg:#14171F; --surface:#1D212C; --ink:#EEF1F7; --muted:#A3ACBF; --line:#2E3444;
-    --knit:#FF7C9C; --sand:#F5BC3F; --bus:#4CC48C; --train:#7B9CFF; }
+    --math:#B196FF; --knit:#FF7C9C; --sand:#F5BC3F; --bus:#4CC48C; --train:#7B9CFF; }
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -51,6 +51,8 @@ h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 8px;letter-spacing:-.02em}
 .media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .art{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px}
 .art span{background:var(--surface);color:var(--ink);padding:4px 12px;border-radius:999px;font-size:.85rem}
+.math .art{background:linear-gradient(135deg,var(--math),color-mix(in srgb,var(--math) 55%,#000))}
+.math .art::before{content:"+  \2212  \00D7  \00F7";position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:clamp(2rem,8vw,4rem);font-weight:800;color:#fff;letter-spacing:.15em;white-space:pre}
 .knit .art{background:repeating-linear-gradient(135deg,var(--knit) 0 14px,color-mix(in srgb,var(--knit) 70%,#fff) 14px 28px)}
 .sand .art{background:linear-gradient(0deg,var(--sand) 0 30%,color-mix(in srgb,var(--sand) 60%,#fff) 30% 55%,#8FB8F0 55% 80%,var(--surface) 80%)}
 .bus .art{background:radial-gradient(circle at 20% 30%,var(--bus) 0 12%,transparent 12.5%),radial-gradient(circle at 55% 60%,#F2C94C 0 12%,transparent 12.5%),radial-gradient(circle at 80% 28%,#E4577A 0 12%,transparent 12.5%),color-mix(in srgb,var(--bus) 25%,var(--surface))}
@@ -61,7 +63,7 @@ h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 8px;letter-spacing:-.02em}
 .tags{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px}
 .tags li{border:1px solid var(--line);background:var(--surface);padding:3px 12px;border-radius:999px;font-size:.9rem}
 .links a{font-weight:600;margin-right:18px}
-.knit{--c:var(--knit)} .sand{--c:var(--sand)} .bus{--c:var(--bus)} .train{--c:var(--train)}
+.math{--c:var(--math)} .knit{--c:var(--knit)} .sand{--c:var(--sand)} .bus{--c:var(--bus)} .train{--c:var(--train)}
 
 /* Skills / contact */
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
@@ -84,7 +86,7 @@ footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">Mohammad Aldanbara</a>
+    <a class="brand" href="#top">nameplaceholder</a>
     <nav aria-label="Main">
       <a href="#games">Games</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
@@ -93,26 +95,39 @@ footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
 
 <main id="top">
   <div class="wrap hero">
-    <h1>I build mobile puzzle games in Unity.</h1>
+    <h1>I build mobile apps and games, from the first idea to the store.</h1>
     <div class="stripe" aria-hidden="true"></div>
-    <p class="lead">Hi, I'm Mohammad Aldanbara, a Unity and C# developer. I take puzzle games from first prototype to store release, covering gameplay, UI, performance, and builds.</p>
+    <p class="lead">Hi, I'm nameplaceholder, a mobile developer with more than five years of experience in C#, Unity, and native Android. I like owning a product from the first prototype to the store release.</p>
     <div class="btns">
-      <a class="btn primary" href="#games">See my games</a>
-      <a class="btn" href="MohammadAldanbara.pdf">Download CV</a>
+      <a class="btn primary" href="#games">See my work</a>
+      <a class="btn" href="nameplaceholder-CV.pdf">Download CV</a>
       <a class="btn" href="#contact">Get in touch</a>
     </div>
   </div>
 
   <section id="games">
     <div class="wrap">
-      <h2>Games</h2>
-      <p class="sub">Four mobile puzzle and casual games I built at a mobile game company.</p>
+      <h2>Projects</h2>
+      <p class="sub">A native Android learning app and four Unity games I built at a mobile game company.</p>
 
       <!-- HOW TO EDIT: set data-yt to your YouTube video ID (the part after v=) to show the video.
            Set the Store link href to your Play Store / App Store URL. Links left as "#" are hidden. -->
 
+      <article class="project math">
+        <div class="media" data-yt="">
+          <div class="art"><span>Screenshots coming soon</span></div>
+        </div>
+        <div>
+          <h3>Brainy Math</h3>
+          <p>A math practice app that teaches addition, subtraction, multiplication, division, and the order of operations. It is designed mainly for young learners, up to 7th grade.</p>
+          <p class="role">My role: Built and published it as a native Android app.</p>
+          <ul class="tags"><li>Android</li><li>Java</li></ul>
+          <div class="links"><a data-store href="#">Store page</a></div>
+        </div>
+      </article>
+
       <article class="project knit">
-        <div class="media" data-yt="UzYjsB8R-9M">
+        <div class="media" data-yt="">
           <div class="art"><span>Gameplay video coming soon</span></div>
         </div>
         <div>
@@ -170,9 +185,10 @@ footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
       <h2>Skills</h2>
       <p class="sub">What I work with every day, and what I'm adding.</p>
       <div class="skills">
-        <div><h3>Game development</h3><p>Unity, C#, gameplay systems, UI, level flow, mobile builds</p></div>
-        <div><h3>Android</h3><p>Native Android development in Java, Android build and release</p></div>
-        <div><h3>Learning now</h3><p>Flutter, to build cross-platform apps beyond games</p></div>
+        <div><h3>Mobile development</h3><p>Native Android in Java, Unity for mobile, Flutter (learning)</p></div>
+        <div><h3>Languages</h3><p>C#, Java</p></div>
+        <div><h3>Product work</h3><p>Gameplay and app logic, UI, mobile builds, store releases</p></div>
+        <div><h3>Problem solving</h3><p>Mathematics background, logic, and algorithms</p></div>
       </div>
     </div>
   </section>
@@ -180,25 +196,27 @@ footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
   <section id="about">
     <div class="wrap about">
       <h2>About</h2>
-      <p>I'm a developer who likes owning a game from start to finish. I've worked at a mobile game company, building and shipping puzzle games on my own, from the first prototype to the store release. I enjoy making mechanics feel clear and satisfying, and I keep learning new tools, currently Flutter.</p>
+      <p>I studied mathematics, so I came to programming through problems and puzzles. My first real project was Brainy Math, a math game that I built and published on the store as a native Android app. That got me hooked on shipping things people can actually use.</p>
+      <p>After that I spent more than five years at a mobile game company, mostly writing C# in Unity. On several projects I was the only developer, so I got used to owning everything from the first prototype to the release.</p>
+      <p>Now I'm learning Flutter and looking for my next step in mobile and software development. I like clear problems, clean code, and things that feel good to use.</p>
     </div>
   </section>
 
   <section id="contact">
     <div class="wrap">
       <h2>Contact</h2>
-      <p class="sub">Open to new roles and freelance projects.</p>
+      <p class="sub">Open to mobile and software roles, and freelance projects.</p>
       <div class="btns">
-        <a class="btn primary" href="mailto:mohammadaldanbara@gmail.com">mohammadaldanbara@gmail.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/mohamad-aldanbara">LinkedIn</a>
-        <a class="btn" href="https://github.com/Moh-Dan">GitHub</a>
+        <a class="btn primary" href="mailto:you@example.com">you@example.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
+        <a class="btn" href="https://github.com/mdd-rr">GitHub</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© <span id="yr"></span> Mohammad Aldanbara</div>
+  <div class="wrap">© <span id="yr"></span> nameplaceholder</div>
 </footer>
 
 <script>

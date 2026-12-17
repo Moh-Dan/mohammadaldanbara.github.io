@@ -3,8 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>nameplaceholder – Software Developer</title>
-<meta name="description" content="Portfolio of nameplaceholder, a software developer working in native Android, Unity and C#.">
+<title>Mohammad Aldanbara – Software Developer</title>
+<meta name="description" content="Portfolio of Mohammad Aldanbara, a software developer working in native Android, Unity and C#.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%233F6FE0'/%3E%3Ctext x='32' y='46' font-size='38' font-weight='700' text-anchor='middle' font-family='Arial,sans-serif' fill='white'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap" rel="stylesheet">
@@ -46,9 +47,12 @@ h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 8px;letter-spacing:-.02em}
 
 /* Projects */
 .project{display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center;padding:32px 0;border-top:2px solid var(--c)}
-.project:nth-of-type(even) .media{order:2}
+.project:nth-of-type(even) .media,.project:nth-of-type(even) .mediawrap{order:2}
 .media{position:relative;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:var(--surface);border:1px solid var(--line)}
 .media iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.tab{font:inherit;font-size:.95rem;padding:6px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .art{position:absolute;inset:0;display:flex;align-items:flex-end;padding:14px}
 .art span{background:var(--surface);color:var(--ink);padding:4px 12px;border-radius:999px;font-size:.85rem}
 .math .art{background:linear-gradient(135deg,var(--math),color-mix(in srgb,var(--math) 55%,#000))}
@@ -59,7 +63,9 @@ h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 8px;letter-spacing:-.02em}
 .train .art{background:radial-gradient(circle at 25% 65%,var(--sand) 0 8%,transparent 8.5%),radial-gradient(circle at 50% 40%,var(--sand) 0 8%,transparent 8.5%),radial-gradient(circle at 75% 65%,var(--sand) 0 8%,transparent 8.5%),linear-gradient(0deg,color-mix(in srgb,var(--train) 60%,#000) 0 22%,var(--train) 22%)}
 .project h3{font-size:1.7rem;margin:0 0 8px;color:var(--c)}
 .project p{margin:0 0 14px;max-width:30em}
-.role{color:var(--muted);font-size:.95rem}
+.role{color:var(--muted);font-size:.95rem;margin:0 0 4px!important}
+.contrib{margin:0 0 14px;padding-left:1.2em;max-width:32em}
+.contrib li{margin-bottom:4px}
 .tags{list-style:none;padding:0;margin:0 0 16px;display:flex;flex-wrap:wrap;gap:8px}
 .tags li{border:1px solid var(--line);background:var(--surface);padding:3px 12px;border-radius:999px;font-size:.9rem}
 .links a{font-weight:600;margin-right:18px}
@@ -73,11 +79,12 @@ h2{font-size:clamp(1.7rem,4vw,2.4rem);margin:0 0 8px;letter-spacing:-.02em}
 .about{max-width:38em}
 .work{margin:0;padding-left:1.2em;max-width:38em}
 .work li{margin-bottom:6px}
+a.game{font-weight:600}
 footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
 
 @media (max-width:720px){
   .project{grid-template-columns:1fr;gap:18px}
-  .project:nth-of-type(even) .media{order:0}
+  .project:nth-of-type(even) .media,.project:nth-of-type(even) .mediawrap{order:0}
   .hero{padding-top:40px}
   nav a{margin:0 16px 0 0}
 }
@@ -88,7 +95,7 @@ footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#top">nameplaceholder</a>
+    <a class="brand" href="#top">Mohammad Aldanbara</a>
     <nav aria-label="Main">
       <a href="#games">Projects</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
     </nav>
@@ -99,7 +106,7 @@ footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
   <div class="wrap hero">
     <h1>Software developer: Android, Unity, and C#.</h1>
     <div class="stripe" aria-hidden="true"></div>
-    <p class="lead">Hi, I'm nameplaceholder. I have more than five years of experience in C#, Unity, and native Android, and I'm looking for my next role in mobile and software development.</p>
+    <p class="lead">Hi, I'm Mohammad Aldanbara. I have more than five years of experience in C#, Unity, and native Android, including SDK integration and build automation for published racing games. I'm looking for my next role in mobile and software development.</p>
     <div class="btns">
       <a class="btn primary" href="#games">See my work</a>
       <a class="btn" href="nameplaceholder-CV.pdf">Download CV</a>
@@ -110,73 +117,63 @@ footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
   <section id="games">
     <div class="wrap">
       <h2>Projects</h2>
-      <p class="sub">A native Android learning app and four Unity games I built at a mobile game company.</p>
+      <p class="sub">A native Android app and a set of Unity games I built, mostly as the sole developer.</p>
 
       <!-- HOW TO EDIT: set data-yt to your YouTube video ID (the part after v=) to show the video.
            Set the Store link href to your Play Store / App Store URL. Links left as "#" are hidden. -->
 
       <article class="project math">
-        <div class="media" data-yt="">
+        <div class="media" data-yt="kWcz5VE9v4U">
           <div class="art"><span>Screenshots coming soon</span></div>
         </div>
         <div>
-          <h3>Brainy Math</h3>
-          <p>A math practice app that teaches addition, subtraction, multiplication, division, and the order of operations. It is designed mainly for young learners, up to 7th grade.</p>
-          <p class="role">My role: Built and published it as a native Android app.</p>
-          <ul class="tags"><li>Android</li><li>Java</li></ul>
-          <div class="links"><a data-store href="#">Store page</a></div>
+		  <h3><a class="game" href="https://play.google.com/store/apps/details?id=com.brainylogix.brainymath&pcampaignid=web_share" target="_blank" rel="noopener">Brainy Math: Arithmetic basics</a></h3>
+          <p>A math practice app that teaches addition, subtraction, multiplication, division, and the order of operations, mainly for children up to 7th grade. It has around 100K downloads.</p>
+          <p class="role">My contribution</p>
+          <ul class="contrib"><li>Built the whole app in Java with Android Studio</li><li>Used RxJava, RxAndroid, and the MVVM pattern</li><li>Published it on Google Play, including all the preparation, and marketed it with Google Ads</li></ul>
+          <ul class="tags"><li>Android</li><li>Java</li><li>RxJava</li><li>MVVM</li></ul>
         </div>
       </article>
-
       <article class="project knit">
-        <div class="media" data-yt="">
+        <div class="media" data-yt="V631BiGxNWg">
           <div class="art"><span>Gameplay video coming soon</span></div>
         </div>
         <div>
-          <h3>KnitSolve</h3>
+		  <h3><a class="game" href="https://play.google.com/store/apps/details?id=com.phoenix.hks&pcampaignid=web_share" target="_blank" rel="noopener">Knit Solve</a></h3>
           <p>A cozy puzzle game about unraveling knitted fabric, one color at a time.</p>
-          <p class="role">My role: Sole developer. Gameplay, UI, and builds.</p>
+          <p class="role">My contribution</p>
+          <ul class="contrib"><li>Sole developer of the whole game</li><li>Built the rope simulation while keeping its performance cost low</li><li>Created a simple level editor tool that designers can use easily</li></ul>
           <ul class="tags"><li>Unity</li><li>C#</li><li>Android</li></ul>
-          <div class="links"><a data-store href="#">Store page</a></div>
         </div>
       </article>
-
       <article class="project sand">
         <div class="media" data-yt="">
           <div class="art"><span>Gameplay video coming soon</span></div>
         </div>
         <div>
-          <h3>SandBlockJam</h3>
-          <p>Pour colored sand into the correct shapes. Each board is full of twisting blocks and tricky paths that test your logic and timing. Easy to start, surprisingly challenging to master.</p>
-          <p class="role">My role: Sole developer. Gameplay, UI, and builds.</p>
+		  <h3><a class="game" href="https://play.google.com/store/apps/details?id=com.phoenix.sandblockjam&pcampaignid=web_share" target="_blank" rel="noopener">Sand Block Jam</a></h3>
+          <p>Pour colored sand into the correct shapes. Each board is full of twisting blocks and tricky paths that test your logic and timing.</p>
+          <p class="role">My contribution</p>
+          <ul class="contrib"><li>Handled most of the development work</li><li>Worked through the performance challenges of a sand simulation that is very heavy to render</li></ul>
           <ul class="tags"><li>Unity</li><li>C#</li><li>Android</li></ul>
-          <div class="links"><a data-store href="#">Store page</a></div>
         </div>
       </article>
-
       <article class="project bus">
-        <div class="media" data-yt="">
-          <div class="art"><span>Gameplay video coming soon</span></div>
+        <div class="mediawrap">
+          <!-- Set data-yt on each tab to that game's YouTube video ID -->
+          <div class="tabs" role="tablist" aria-label="Choose a game video">
+            <button type="button" role="tab" class="tab" data-yt="Xs8ACVEQM48">Bus Deck</button>
+            <button type="button" role="tab" class="tab" data-yt="DnMCScm5CLQ">Train Color</button>
+            <button type="button" role="tab" class="tab" data-yt="-UW9fyCOjW8">Juice Jam</button>
+          </div>
+          <div class="media"></div>
         </div>
         <div>
-          <h3>BusDeck</h3>
-          <p>Guide adorable little characters to their matching buses and clear the area step by step. It looks simple, but every level adds new challenges that test your timing, strategy, and quick thinking.</p>
-          <p class="role">My role: Sole developer. Gameplay, UI, and builds.</p>
-          <ul class="tags"><li>Unity</li><li>C#</li><li>Android</li></ul>
-          <div class="links"><a data-store href="#">Store page</a></div>
-        </div>
-      </article>
-
-      <article class="project train">
-        <div class="media" data-yt="">
-          <div class="art"><span>Gameplay video coming soon</span></div>
-        </div>
-        <div>
-          <h3>TrainColor</h3>
-          <p>Upgrade your train, collect every orb, and destroy massive towers before time runs out. Fast-paced action where you upgrade your units and grow stronger with every level.</p>
-          <p class="role">My role: Sole developer. Gameplay, UI, and builds.</p>
-          <ul class="tags"><li>Unity</li><li>C#</li><li>Android</li></ul>
-          <div class="links"><a data-store href="#">Store page</a></div>
+		  <h3><a class="game" href="https://play.google.com/store/apps/details?id=com.phoenix.duckbus&pcampaignid=web_share" target="_blank" rel="noopener">Bus Deck</a>, <a class="game" href="https://play.google.com/store/apps/details?id=com.phoenix.cannontrain&pcampaignid=web_share" target="_blank" rel="noopener">Train Color</a>, and <a class="game" href="#" target="_blank" rel="noopener">Juice Jam</a></h3>
+          <p>Three casual games: Bus Deck (guide little characters to their matching buses), Train Color (upgrade your train, collect orbs, and destroy towers before time runs out), and Juice Jam (blend fruits until they are crushed and their juice flows freely).</p>
+          <p class="role">My contribution</p>
+          <ul class="contrib"><li>Sole developer on all three</li><li>Solved tricky performance problems</li><li>Implemented the animations</li><li>Built the level editor</li></ul>
+          <ul class="tags"><li>Unity</li><li>C#</li><li>Android</li></ul>          
         </div>
       </article>
     </div>
@@ -185,13 +182,13 @@ footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
   <section id="work">
     <div class="wrap">
       <h2>Work on existing games</h2>
-      <p class="sub">At the same company, I also worked on published car and motorbike racing games: Traffic Tour, Racing Go, Turns, and Motorbike.</p>
+      <p class="sub">At the same company, I also worked on published car and motorbike racing games: <a class="game" href="https://play.google.com/store/apps/details?id=com.wolvesinteractive.traffictour&pcampaignid=web_share" target="_blank" rel="noopener">Traffic Tour: Car Fury</a>, <a class="game" href="https://play.google.com/store/apps/details?id=com.wolvesinteractive.racinggo&pcampaignid=web_share" target="_blank" rel="noopener">Racing Go: Speed Thrills</a>, <a class="game" href="https://play.google.com/store/apps/details?id=com.wolvesinteractive.turns&pcampaignid=web_share" target="_blank" rel="noopener">Turns</a>, and <a class="game" href="https://play.google.com/store/apps/details?id=com.wolvesinteractive.traffictourbike&pcampaignid=web_share" target="_blank" rel="noopener">Motor Bike: Xtreme Races</a>.</p>
       <ul class="work">
         <li>UI screens and flows</li>
         <li>Gameplay logic</li>
         <li>Physics, including adding drift to the driving in one of the games</li>
-        <li>SDK integration</li>
-        <li>Monitoring, fixing, and configuring the build automation process, using TeamCity, Fastlane, and Triple-T</li>
+        <li>SDK integration, mainly ads and analytics</li>
+        <li>Configured the full build pipeline, from a code change all the way to publishing on the target platform, using TeamCity, Fastlane, and Triple-T. I monitored it, fixed problems when they happened, and improved it to be more optimized with less manual work. This included fixing build issues in Android Studio for Android builds and in Xcode for iOS builds.</li>
       </ul>
     </div>
   </section>
@@ -201,7 +198,7 @@ footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
       <h2>Skills</h2>
       <p class="sub">What I work with every day, and what I'm adding.</p>
       <div class="skills">
-        <div><h3>Mobile development</h3><p>Native Android in Java, Unity for mobile, Flutter (learning)</p></div>
+        <div><h3>Mobile development</h3><p>Native Android in Java (RxJava, MVVM), Unity for mobile, Flutter (learning)</p></div>
         <div><h3>Languages</h3><p>C#, Java</p></div>
         <div><h3>Product work</h3><p>Gameplay and app logic, UI, physics, SDK integration, store releases</p></div>
         <div><h3>Build automation</h3><p>TeamCity, Fastlane, Triple-T</p></div>
@@ -214,7 +211,7 @@ footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
   <section id="about">
     <div class="wrap about">
       <h2>About</h2>
-      <p>I studied mathematics, so I came to programming through problems and puzzles. My first real project was Brainy Math, a math game that I built and published on the store as a native Android app. That got me hooked on shipping things people can actually use.</p>
+      <p>I studied mathematics, so I came to programming through problems and puzzles. My first real project was Brainy Math, a math game that I built and published on the store as a native Android app, where it now has around 100K downloads. That got me hooked on shipping things people can actually use.</p>
       <p>After that I spent more than five years at a mobile game company, mostly writing C# in Unity. On several projects I was the only developer, so I got used to owning everything from the first prototype to the release.</p>
       <p>Now I'm learning Flutter and looking for my next step in mobile and software development. I also work with AI tools such as Claude, Codex, Gemini, Kimi, and GLM, using them for specific tasks and sometimes to build a whole project. I like clear problems, clean code, and things that feel good to use.</p>
     </div>
@@ -225,16 +222,15 @@ footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
       <h2>Contact</h2>
       <p class="sub">Open to mobile and software roles, and freelance projects.</p>
       <div class="btns">
-        <a class="btn primary" href="mailto:you@example.com">you@example.com</a>
-        <a class="btn" href="https://www.linkedin.com/in/your-profile">LinkedIn</a>
-        <a class="btn" href="https://github.com/mdd-rr">GitHub</a>
+        <a class="btn primary" href="mailto:mohammad.aldanbara@gmail.com">mohammad.aldanbara@gmail.com</a>
+        <a class="btn" href="https://www.linkedin.com/in/mohammad-aldanbara">LinkedIn</a>
       </div>
     </div>
   </section>
 </main>
 
 <footer>
-  <div class="wrap">© <span id="yr"></span> nameplaceholder</div>
+  <div class="wrap">© <span id="yr"></span> Mohammad Aldanbara</div>
 </footer>
 
 <script>
@@ -250,6 +246,31 @@ document.querySelectorAll('.media[data-yt]').forEach(function(m){
   f.allowFullscreen = true;
   m.innerHTML = '';
   m.appendChild(f);
+});
+// Video tabs for the grouped games: one player at a time
+document.querySelectorAll('.mediawrap').forEach(function(w){
+  var tabs=w.querySelectorAll('.tab'), box=w.querySelector('.media');
+  function show(t){
+    tabs.forEach(function(x){x.setAttribute('aria-selected', x===t ? 'true':'false');});
+    box.innerHTML='';
+    var id=t.getAttribute('data-yt').trim();
+    if(id){
+      var f=document.createElement('iframe');
+      f.src='https://www.youtube.com/embed/'+encodeURIComponent(id);
+      f.title=t.textContent+' gameplay video'; f.loading='lazy'; f.allowFullscreen=true;
+      box.appendChild(f);
+    } else {
+      var a=document.createElement('div'); a.className='art';
+      var sp=document.createElement('span'); sp.textContent=t.textContent+' video coming soon';
+      a.appendChild(sp); box.appendChild(a);
+    }
+  }
+  tabs.forEach(function(t){t.addEventListener('click',function(){show(t);});});
+  if(tabs.length) show(tabs[0]);
+});
+// Game names without a link yet become plain text
+document.querySelectorAll('a.game').forEach(function(a){
+  if(a.getAttribute('href') === '#'){ a.replaceWith(document.createTextNode(a.textContent)); }
 });
 // Hide store links that haven't been filled in yet
 document.querySelectorAll('a[data-store]').forEach(function(a){

@@ -27,7 +27,7 @@ a{color:inherit}
 header.top{padding:20px 0}
 header.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .brand{font-weight:800;text-decoration:none}
-nav a{margin-left:20px;text-decoration:none;color:var(--muted)}
+nav a{display:inline-block;margin-left:20px;text-decoration:none;color:var(--muted)}
 nav a:hover{color:var(--ink)}
 
 /* Hero: the name and the four game palettes as a yarn-like stripe */
@@ -290,24 +290,24 @@ document.querySelectorAll('a[data-store]').forEach(function(a){
 var AR={
 "Projects":"المشاريع","Work":"الخبرة","Skills":"المهارات","About":"نبذة عني","Contact":"التواصل",
 "Software developer: Android, Unity, and C#.":"مطوّر برمجيات: Android وUnity وC#",
-"Hi, I'm Mohammad Aldanbara. I have more than five years of experience in C#, Unity, and native Android, including SDK integration and build automation for published racing games. I'm looking for my next role in mobile and software development.":"مرحبًا، أنا محمد الدنبرة. لدي أكثر من خمس سنوات من الخبرة في C# وUnity وتطوير Android الأصلي، بما في ذلك دمج حزم SDK وأتمتة عمليات البناء لألعاب سباقات منشورة. أبحث عن خطوتي المهنية التالية في تطوير تطبيقات الجوال والبرمجيات.",
+"Hi, I'm Mohammad Aldanbara. I have more than five years of experience in C#, Unity, and native Android, including SDK integration and build automation for published racing games. I'm looking for my next role in mobile and software development.":"مرحبًا، أنا محمد الدنبرة. أكثر من خمس سنوات من الخبرة في C# وUnity وتطوير Android الأصلي، بما في ذلك دمج حزم SDK وأتمتة عمليات البناء لألعاب سباقات منشورة. أبحث عن خطوتي المهنية التالية في تطوير تطبيقات الجوال والبرمجيات.",
 "See my work":"شاهد أعمالي","Download CV":"تحميل السيرة الذاتية","Get in touch":"تواصل معي",
-"A native Android app and a set of Unity games I built, mostly as the sole developer.":"تطبيق Android أصلي ومجموعة من ألعاب Unity قمت ببنائها، غالبًا كمطوّر وحيد.",
+"A native Android app and a set of Unity games I built, mostly as the sole developer.":"تطبيق native Android ومجموعة من ألعاب Unity قمت ببنائها، غالبًا كمطوّر وحيد.",
 "My contribution":"مساهمتي",
-"A math practice app that teaches addition, subtraction, multiplication, division, and the order of operations, mainly for children up to 7th grade. It has around 100K downloads.":"تطبيق للتدرّب على الرياضيات يعلّم الجمع والطرح والضرب والقسمة وترتيب العمليات، موجّه بشكل أساسي للأطفال حتى الصف السابع. حقق نحو 100 ألف تحميل.",
+"A math practice app that teaches addition, subtraction, multiplication, division, and the order of operations, mainly for children up to 7th grade. It has around 100K downloads.":"تطبيق لتعليم والتدرب على الرياضيات يعلّم الجمع والطرح والضرب والقسمة وترتيب العمليات، موجّه بشكل أساسي للأطفال حتى الصف السابع. حقق أكثر 100 ألف تحميل.",
 "Built the whole app in Java with Android Studio":"بنيت التطبيق بالكامل بلغة Java باستخدام Android Studio",
 "Used RxJava, RxAndroid, and the MVVM pattern":"استخدمت RxJava وRxAndroid ونمط MVVM",
 "Published it on Google Play, including all the preparation, and marketed it with Google Ads":"نشرته على Google Play مع كل التحضيرات اللازمة، وسوّقت له عبر Google Ads",
-"A cozy puzzle game about unraveling knitted fabric, one color at a time.":"لعبة ألغاز دافئة عن فكّ القماش المحبوك، لونًا بلون.",
-"Sole developer of the whole game":"المطوّر الوحيد للعبة بالكامل",
-"Built the rope simulation while keeping its performance cost low":"بنيت محاكاة الحبل مع الحفاظ على تكلفة أدائها منخفضة",
-"Created a simple level editor tool that designers can use easily":"أنشأت أداة بسيطة لتحرير المراحل يستخدمها المصممون بسهولة",
+"A cozy puzzle game about unraveling knitted fabric, one color at a time.":"لعبة ألغاز عن فكّ الصوف المحبوك، لونًا بلون.",
+"Sole developer of the whole game":"المطوّر للعبة بالكامل",
+"Built the rope simulation while keeping its performance cost low":"بنيت محاكاة الحبل مع الحفاظ على سلاسة أدائها",
+"Created a simple level editor tool that designers can use easily":"أنشأت أداة لتصميم المراحل يستخدمها المصممون بسهولة",
 "Pour colored sand into the correct shapes. Each board is full of twisting blocks and tricky paths that test your logic and timing.":"اسكب الرمل الملوّن في الأشكال الصحيحة. كل لوحة مليئة بكتل متعرجة ومسارات صعبة تختبر منطقك وتوقيتك.",
 "Handled most of the development work":"تولّيت معظم أعمال التطوير",
-"Worked through the performance challenges of a sand simulation that is very heavy to render":"عالجت تحديات الأداء في محاكاة رمل ثقيلة جدًا على الرسم",
-"Three casual games: BusDeck (guide little characters to their matching buses), TrainColor (upgrade your train, collect orbs, and destroy towers before time runs out), and Juice Jam (blend fruits until they are crushed and their juice flows freely).":"ثلاث ألعاب خفيفة: BusDeck (وجّه الشخصيات الصغيرة إلى حافلاتها المطابقة)، وTrainColor (طوّر قطارك واجمع الكرات ودمّر الأبراج قبل انتهاء الوقت)، وJuice Jam (اهرس الفواكه حتى ينساب عصيرها بحرية).",
+"Worked through the performance challenges of a sand simulation that is very heavy to render":"عالجت تحديات الأداء في محاكاة الرمل التي شكلت تحديا على مستوا معالجة الرسوميات",
+"Three casual games: BusDeck (guide little characters to their matching buses), TrainColor (upgrade your train, collect orbs, and destroy towers before time runs out), and Juice Jam (blend fruits until they are crushed and their juice flows freely).":"ثلاث ألعاب خفيفة: BusDeck (وجّه الركاب إلى حافلاتها المطابقة)، وTrainColor (طوّر قطارك واجمع الكرات ودمّر الأبراج قبل انتهاء الوقت)، وJuice Jam (اهرس الفواكه حتى ينساب عصيرها بحرية).",
 "Sole developer on all three":"المطوّر الوحيد للألعاب الثلاث","Solved tricky performance problems":"حللت مشكلات أداء معقدة",
-"Implemented the animations":"نفّذت الرسوم المتحركة","Built the level editor":"بنيت محرر المراحل",
+"Implemented the animations":"نفّذت الرسوم المتحركة","Built the level editor":"بنيت أداة تصميم المراحل",
 "Work on existing games":"العمل على ألعاب قائمة",
 "At the same company, I also worked on published car and motorbike racing games:":"في الشركة نفسها عملت أيضًا على ألعاب سباقات سيارات ودراجات نارية منشورة:",
 ",":"،",", and":"، و",
@@ -317,7 +317,7 @@ var AR={
 "Configured the full build pipeline, from a code change all the way to publishing on the target platform, using TeamCity, Fastlane, and Triple-T. I monitored it, fixed problems when they happened, and improved it to be more optimized with less manual work. This included fixing build issues in Android Studio for Android builds and in Xcode for iOS builds.":"أعددت مسار البناء الكامل، من تعديل الكود وحتى النشر على المنصة المستهدفة، باستخدام TeamCity وFastlane وTriple-T. راقبته وأصلحت المشكلات عند حدوثها، وحسّنته ليصبح أكثر كفاءة وبعمل يدوي أقل. وشمل ذلك إصلاح مشكلات البناء في Android Studio لإصدارات Android وفي Xcode لإصدارات iOS.",
 "What I work with every day, and what I'm adding.":"ما أعمل به يوميًا، وما أضيفه حاليًا.",
 "Mobile development":"تطوير تطبيقات الجوال",
-"Native Android in Java (RxJava, MVVM), Unity for mobile, Flutter (learning)":"Android الأصلي بلغة Java (RxJava وMVVM)، وUnity للجوال، وFlutter (أتعلّمه)",
+"Native Android in Java (RxJava, MVVM), Unity for mobile, Flutter (learning)":"Native Android بلغة Java (RxJava وMVVM)، وUnity للجوال، وFlutter (جاري تعلمه)",
 "Languages":"اللغات البرمجية","Product work":"العمل على المنتج",
 "Gameplay and app logic, UI, physics, SDK integration, store releases":"منطق اللعب والتطبيق، واجهة المستخدم، الفيزياء، دمج SDK، النشر على المتاجر",
 "Build automation":"أتمتة البناء","AI-assisted development":"التطوير بمساعدة الذكاء الاصطناعي",

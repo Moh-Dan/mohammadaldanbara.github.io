@@ -90,6 +90,11 @@ footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
   .hero{padding-top:40px}
   nav a{margin:0 16px 0 0}
 }
+.langbtn{font:inherit;font-size:.95rem;margin-inline-start:20px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+:lang(ar){font-family:"Noto Sans Arabic","Bricolage Grotesque",system-ui,sans-serif}
+:lang(ar) h1,:lang(ar) h2,:lang(ar) h3{letter-spacing:0}
+[dir=rtl] .contrib,[dir=rtl] .work{padding-left:0;padding-right:1.2em}
+[dir=rtl] nav a{margin-left:0;margin-right:20px}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
 </style>
 </head>
@@ -100,7 +105,8 @@ footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
     <a class="brand" href="#top">Mohammad Aldanbara</a>
     <nav aria-label="Main">
       <a href="#games">Projects</a><a href="#work">Work</a><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
-    </nav>
+      <button type="button" id="lang" class="langbtn" aria-label="Switch language">العربية</button>
+	</nav>
   </div>
 </header>
 
@@ -111,7 +117,7 @@ footer{padding:40px 0 56px;color:var(--muted);border-top:1px solid var(--line)}
     <p class="lead">Hi, I'm Mohammad Aldanbara. I have more than five years of experience in C#, Unity, and native Android, including SDK integration and build automation for published racing games. I'm looking for my next role in mobile and software development.</p>
     <div class="btns">
       <a class="btn primary" href="#games">See my work</a>
-      <a class="btn" href="MohammadAldanbara.pdf">Download CV</a>
+      <a class="btn" id="cv" href="MohammadAldanbara.pdf">Download CV</a>
       <a class="btn" href="#contact">Get in touch</a>
     </div>
   </div>
@@ -279,6 +285,73 @@ document.querySelectorAll('a.game').forEach(function(a){
 document.querySelectorAll('a[data-store]').forEach(function(a){
   if(a.getAttribute('href') === '#') a.style.display = 'none';
 });
+
+// ---- English / Arabic switch ----
+var AR={
+"Projects":"المشاريع","Work":"الخبرة","Skills":"المهارات","About":"نبذة عني","Contact":"التواصل",
+"Software developer: Android, Unity, and C#.":"مطوّر برمجيات: Android وUnity وC#",
+"Hi, I'm nameplaceholder. I have more than five years of experience in C#, Unity, and native Android, including SDK integration and build automation for published racing games. I'm looking for my next role in mobile and software development.":"مرحبًا، أنا nameplaceholder. لدي أكثر من خمس سنوات من الخبرة في C# وUnity وتطوير Android الأصلي، بما في ذلك دمج حزم SDK وأتمتة عمليات البناء لألعاب سباقات منشورة. أبحث عن خطوتي المهنية التالية في تطوير تطبيقات الجوال والبرمجيات.",
+"See my work":"شاهد أعمالي","Download CV":"تحميل السيرة الذاتية","Get in touch":"تواصل معي",
+"A native Android app and a set of Unity games I built, mostly as the sole developer.":"تطبيق Android أصلي ومجموعة من ألعاب Unity قمت ببنائها، غالبًا كمطوّر وحيد.",
+"My contribution":"مساهمتي",
+"A math practice app that teaches addition, subtraction, multiplication, division, and the order of operations, mainly for children up to 7th grade. It has around 100K downloads.":"تطبيق للتدرّب على الرياضيات يعلّم الجمع والطرح والضرب والقسمة وترتيب العمليات، موجّه بشكل أساسي للأطفال حتى الصف السابع. حقق نحو 100 ألف تحميل.",
+"Built the whole app in Java with Android Studio":"بنيت التطبيق بالكامل بلغة Java باستخدام Android Studio",
+"Used RxJava, RxAndroid, and the MVVM pattern":"استخدمت RxJava وRxAndroid ونمط MVVM",
+"Published it on Google Play, including all the preparation, and marketed it with Google Ads":"نشرته على Google Play مع كل التحضيرات اللازمة، وسوّقت له عبر Google Ads",
+"A cozy puzzle game about unraveling knitted fabric, one color at a time.":"لعبة ألغاز دافئة عن فكّ القماش المحبوك، لونًا بلون.",
+"Sole developer of the whole game":"المطوّر الوحيد للعبة بالكامل",
+"Built the rope simulation while keeping its performance cost low":"بنيت محاكاة الحبل مع الحفاظ على تكلفة أدائها منخفضة",
+"Created a simple level editor tool that designers can use easily":"أنشأت أداة بسيطة لتحرير المراحل يستخدمها المصممون بسهولة",
+"Pour colored sand into the correct shapes. Each board is full of twisting blocks and tricky paths that test your logic and timing.":"اسكب الرمل الملوّن في الأشكال الصحيحة. كل لوحة مليئة بكتل متعرجة ومسارات صعبة تختبر منطقك وتوقيتك.",
+"Handled most of the development work":"تولّيت معظم أعمال التطوير",
+"Worked through the performance challenges of a sand simulation that is very heavy to render":"عالجت تحديات الأداء في محاكاة رمل ثقيلة جدًا على الرسم",
+"Three casual games: BusDeck (guide little characters to their matching buses), TrainColor (upgrade your train, collect orbs, and destroy towers before time runs out), and Juice Jam (blend fruits until they are crushed and their juice flows freely).":"ثلاث ألعاب خفيفة: BusDeck (وجّه الشخصيات الصغيرة إلى حافلاتها المطابقة)، وTrainColor (طوّر قطارك واجمع الكرات ودمّر الأبراج قبل انتهاء الوقت)، وJuice Jam (اهرس الفواكه حتى ينساب عصيرها بحرية).",
+"Sole developer on all three":"المطوّر الوحيد للألعاب الثلاث","Solved tricky performance problems":"حللت مشكلات أداء معقدة",
+"Implemented the animations":"نفّذت الرسوم المتحركة","Built the level editor":"بنيت محرر المراحل",
+"Work on existing games":"العمل على ألعاب قائمة",
+"At the same company, I also worked on published car and motorbike racing games:":"في الشركة نفسها عملت أيضًا على ألعاب سباقات سيارات ودراجات نارية منشورة:",
+",":"،",", and":"، و",
+"UI screens and flows":"شاشات وتدفقات واجهة المستخدم","Gameplay logic":"منطق اللعب",
+"Physics, including adding drift to the driving in one of the games":"الفيزياء، بما في ذلك إضافة الانزلاق (الدريفت) إلى القيادة في إحدى الألعاب",
+"SDK integration, mainly ads and analytics":"دمج حزم SDK، وخصوصًا الإعلانات والتحليلات",
+"Configured the full build pipeline, from a code change all the way to publishing on the target platform, using TeamCity, Fastlane, and Triple-T. I monitored it, fixed problems when they happened, and improved it to be more optimized with less manual work. This included fixing build issues in Android Studio for Android builds and in Xcode for iOS builds.":"أعددت مسار البناء الكامل، من تعديل الكود وحتى النشر على المنصة المستهدفة، باستخدام TeamCity وFastlane وTriple-T. راقبته وأصلحت المشكلات عند حدوثها، وحسّنته ليصبح أكثر كفاءة وبعمل يدوي أقل. وشمل ذلك إصلاح مشكلات البناء في Android Studio لإصدارات Android وفي Xcode لإصدارات iOS.",
+"What I work with every day, and what I'm adding.":"ما أعمل به يوميًا، وما أضيفه حاليًا.",
+"Mobile development":"تطوير تطبيقات الجوال",
+"Native Android in Java (RxJava, MVVM), Unity for mobile, Flutter (learning)":"Android الأصلي بلغة Java (RxJava وMVVM)، وUnity للجوال، وFlutter (أتعلّمه)",
+"Languages":"اللغات البرمجية","Product work":"العمل على المنتج",
+"Gameplay and app logic, UI, physics, SDK integration, store releases":"منطق اللعب والتطبيق، واجهة المستخدم، الفيزياء، دمج SDK، النشر على المتاجر",
+"Build automation":"أتمتة البناء","AI-assisted development":"التطوير بمساعدة الذكاء الاصطناعي",
+"Claude, Codex, Gemini, Kimi, GLM, from specific tasks to whole projects":"Claude وCodex وGemini وKimi وGLM، من مهام محددة إلى مشاريع كاملة",
+"Problem solving":"حل المشكلات","Mathematics background, logic, and algorithms":"خلفية رياضية، منطق، وخوارزميات",
+"I studied mathematics, so I came to programming through problems and puzzles. My first real project was Brainy Math, a math game that I built and published on the store as a native Android app, where it now has around 100K downloads. That got me hooked on shipping things people can actually use.":"درست الرياضيات، فجاء دخولي إلى البرمجة عبر المسائل والألغاز. كان أول مشروع حقيقي لي Brainy Math، وهي لعبة رياضيات بنيتها ونشرتها في المتجر كتطبيق Android أصلي، وحقق الآن نحو 100 ألف تحميل. جعلني ذلك شغوفًا بإطلاق منتجات يستخدمها الناس فعلًا.",
+"After that I spent more than five years at a mobile game company, mostly writing C# in Unity. On several projects I was the only developer, so I got used to owning everything from the first prototype to the release.":"بعد ذلك قضيت أكثر من خمس سنوات في شركة ألعاب جوال، أكتب في الغالب بلغة C# في Unity. في عدة مشاريع كنت المطوّر الوحيد، فاعتدت تحمّل المسؤولية الكاملة من النموذج الأول حتى الإصدار.",
+"Now I'm learning Flutter and looking for my next step in mobile and software development. I also work with AI tools such as Claude, Codex, Gemini, Kimi, and GLM, using them for specific tasks and sometimes to build a whole project. I like clear problems, clean code, and things that feel good to use.":"أتعلّم Flutter الآن وأبحث عن خطوتي التالية في تطوير تطبيقات الجوال والبرمجيات. كما أعمل مع أدوات الذكاء الاصطناعي مثل Claude وCodex وGemini وKimi وGLM، وأستخدمها في مهام محددة وأحيانًا لبناء مشروع كامل. أحب المشكلات الواضحة، والكود النظيف، والأشياء التي يسعد استخدامها.",
+"Open to mobile and software roles, and freelance projects.":"منفتح على الوظائف في تطوير الجوال والبرمجيات، وعلى المشاريع الحرة."
+};
+(function(){
+  function norm(t){return t.replace(/\s+/g,' ').trim();}
+  var items=[], w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null), n;
+  while((n=w.nextNode())){
+    var p=n.parentNode.nodeName; if(p==='SCRIPT'||p==='STYLE') continue;
+    var k=norm(n.nodeValue);
+    if(k && AR.hasOwnProperty(k)){
+      var m=n.nodeValue.match(/^(\s*)[\s\S]*?(\s*)$/);
+      items.push({n:n,en:n.nodeValue,ar:m[1]+AR[k]+m[2]});
+    }
+  }
+  var btn=document.getElementById('lang');
+  function setLang(l){
+    items.forEach(function(x){x.n.nodeValue = l==='ar' ? x.ar : x.en;});
+    var d=document.documentElement; d.lang=l; d.dir=(l==='ar'?'rtl':'ltr');
+    document.getElementById('cv').setAttribute('href', l==='ar' ? 'nameplaceholder-CV-ar.pdf' : 'nameplaceholder-CV.pdf');
+    btn.textContent = l==='ar' ? 'English' : '\u0627\u0644\u0639\u0631\u0628\u064a\u0629';
+    try{localStorage.setItem('lang',l);}catch(e){}
+  }
+  var start='en';
+  try{ start=new URLSearchParams(location.search).get('lang')||localStorage.getItem('lang')||'en'; }catch(e){}
+  btn.addEventListener('click',function(){ setLang(document.documentElement.lang==='ar'?'en':'ar'); });
+  if(start==='ar') setLang('ar');
+})();
 </script>
 </body>
 </html>
